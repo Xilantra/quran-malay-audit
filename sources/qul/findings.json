@@ -25,6 +25,13 @@
       "resource_id": "130",
       "finding_count": 0,
       "status": "excluded_metadata_anomaly"
+    },
+    {
+      "source_key": "qul-translit-469",
+      "resource_id": "469",
+      "finding_count": 1921,
+      "status": "candidate_patch_generated",
+      "records": "sources/qul/resources/469-transliteration/patch.json"
     }
   ],
   "findings": [

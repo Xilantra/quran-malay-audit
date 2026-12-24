@@ -1,0 +1,16 @@
+{
+  "source_key": "qul-translit-469",
+  "provider": "Quranic Universal Library (QUL/Tarteel)",
+  "resource_id": "469",
+  "translator": "Not stated; resource title is English Transliteration (Tajweed)",
+  "official_url": "https://qul.tarteel.ai/resources/transliteration/469",
+  "retrieval_date": "2026-08-02",
+  "version": null,
+  "license_status": "resource_specific_license_review_required",
+  "download_status": "derived_patch_only_export_not_included",
+  "audit_status": "candidate_patch_pending_tajweed_review",
+  "resource_type": "transliteration",
+  "notes": "Latin transliteration, not a Malay translation. Never compare it with or merge it into a translation track. retrieval_date is the build date of the goSolat database the text was read from; the date of the original QUL download was not recorded.",
+  "candidate_patch_count": 1921,
+  "distribution_policy": "derived patch only; original export and database files are not included"
+}

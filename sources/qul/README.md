@@ -6,6 +6,7 @@ This folder contains the Quranic Universal Library (QUL/Tarteel) catalogue audit
 | --- | --- | --- |
 | `resources/292-basamia/` | `qul-ms-292` | 6,236-key JSON export validated; 180 candidate patch records |
 | `resources/130-metadata-anomaly/` | `qul-130-metadata-anomaly` | Excluded because the page is tagged Malayalam and previews Malayalam script |
+| `resources/469-transliteration/` | `qul-translit-469` | Latin transliteration; 1,921 candidate records awaiting tajweed review |
 
 Shared QUL files:
 

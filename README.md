@@ -21,6 +21,7 @@ sources/
     resources/
       292-basamia/source.json
       130-metadata-anomaly/source.json
+      469-transliteration/source.json
     reports/
 schema/                 shared JSON contracts
 quran_ms_audit/         shared parser, validator, comparator, and correction gate
@@ -38,6 +39,7 @@ Current source status:
 | Quran.com | Resource 39, Abdullah Muhammad Basmeih | 213 confirmed textual corrections |
 | QUL | Resource 292, Abdullah Basamia | JSON export validated; 180 candidate patch records |
 | QUL | Resource 130 | Excluded metadata and language anomaly |
+| QUL | Resource 469, English Transliteration (Tajweed) | Latin transliteration, not a translation; 1,921 candidate patch records |
 
 No full translation dump, original SQL file, generated database, credential, or provider-internal data is committed. The intended distributable is a source-scoped patch, not the original export.
 

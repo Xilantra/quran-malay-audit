@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Added a candidate patch for QUL resource 469 (Latin transliteration): 1,921 records that write a merged nun as the following ya or waw, and four source typos.
 - Added 16 reviewed sentence-start capitalization corrections after exclamation marks to the Quran.com resource 39 audit.
 - Refined the 11:13 correction to remove the extra space after the opening quotation mark in `Katakanlah`.
 - Future source-specific findings and reviewed patch updates.
