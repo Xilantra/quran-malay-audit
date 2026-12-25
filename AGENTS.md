@@ -17,6 +17,8 @@ Before touching a finding:
 4. For a local export, run the validator and keep its report. A valid key set does not prove that the translation text is correct.
 5. Treat `qul-130-metadata-anomaly` as excluded. Do not relabel it as Malay because its title contains the word Malay.
 
+6. `qul-translit-469` is a Latin transliteration, not a Malay translation. Its candidates need a qualified tajweed reviewer, and its patch never applies to a translation.
+
 ## Finding status rules
 
 Allowed statuses are `candidate`, `confirmed`, `rejected`, `submitted`, and `fixed`.

@@ -26,6 +26,9 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 REGISTRY_PATH = REPO_ROOT / "sources/registry.json"
 FINDINGS_PATH = REPO_ROOT / "sources/quran.com/findings.json"
 CORRECTIONS_PATH = REPO_ROOT / "sources/quran.com/corrections.json"
+TRANSLIT_PATCH_PATH = (
+    REPO_ROOT / "sources/qul/resources/469-transliteration/patch.json"
+)
 QUL_PATCH_PATH = REPO_ROOT / "sources/qul/resources/292-basamia/patch.json"
 
 
@@ -267,6 +270,29 @@ class AuditToolkitTests(unittest.TestCase):
         self.assertEqual(filter_corrections(patch, source_key="qul-ms-292"), [])
         self.assertFalse((REPO_ROOT / "sources/qul/resources/292-basamia/simple.json").exists())
         self.assertFalse(any((REPO_ROOT / "sources/qul/resources/292-basamia").glob("*.sqlite")))
+
+    def test_transliteration_patch_is_a_separate_candidate_track(self):
+        patch = load_correction_manifest(TRANSLIT_PATCH_PATH)
+        records = patch["corrections"]
+
+        self.assertEqual(len(records), 1921)
+        self.assertEqual(sum(r.get("occurrences", 1) for r in records), 1958)
+        self.assertEqual({r["status"] for r in records}, {"candidate"})
+        self.assertTrue({r["verse_key"] for r in records} <= set(expected_verse_keys()))
+        self.assertEqual(filter_corrections(patch, source_key="qul-translit-469"), [])
+        with self.assertRaises(SourceMismatchError):
+            filter_corrections(patch, source_key="qul-ms-292")
+
+    def test_transliteration_patch_merges_nun_once(self):
+        patch = load_correction_manifest(TRANSLIT_PATCH_PATH)
+        patch["corrections"] = [r for r in patch["corrections"] if r["verse_key"] == "56:43"]
+        texts = {"56:43": "Wa-zillim mien yahmoom"}
+
+        for _ in range(2):
+            texts, _summary = apply_corrections(
+                texts, patch, "qul-translit-469", statuses={"candidate"}
+            )
+            self.assertEqual(texts["56:43"], "Wa-zillim miy yahmoom")
 
     def test_expected_quran_key_set_has_6236_keys(self):
         keys = expected_verse_keys()
